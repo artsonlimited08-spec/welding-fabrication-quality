@@ -2,6 +2,7 @@ import { Wrench, FileCheck, AlertTriangle } from 'lucide-react'
 
 const METHODS = [
   {
+    id: 'ndt-rt',
     title: 'Radiographic Testing (RT)',
     abbr: 'RT',
     principle: 'Uses X-rays or gamma rays to produce an image of the internal structure of a weld. Discontinuities absorb radiation differently, appearing as darker areas on the film or detector.',
@@ -10,6 +11,7 @@ const METHODS = [
     bestFor: 'Volumetric detection of internal discontinuities such as porosity, slag inclusions, and lack of fusion in butt welds.',
   },
   {
+    id: 'ndt-ut',
     title: 'Ultrasonic Testing (UT)',
     abbr: 'UT',
     principle: 'High-frequency sound waves are introduced into the material. Reflections from discontinuities or geometry changes are displayed on a screen.',
@@ -18,6 +20,7 @@ const METHODS = [
     bestFor: 'Volumetric detection of internal and subsurface flaws; also used for thickness measurement.',
   },
   {
+    id: 'ndt-mt',
     title: 'Magnetic Particle Testing (MT)',
     abbr: 'MT',
     principle: 'The part is magnetized and ferrous particles are applied. Discontinuities near the surface disturb the magnetic field, causing particles to collect at the flaw.',
@@ -26,6 +29,7 @@ const METHODS = [
     bestFor: 'Surface and near-surface discontinuities in ferromagnetic materials — cracks, seams, laps.',
   },
   {
+    id: 'ndt-pt',
     title: 'Liquid Penetrant Testing (PT)',
     abbr: 'PT',
     principle: 'A visible or fluorescent penetrant is applied to the surface, drawn into surface-breaking defects by capillary action, then revealed with a developer.',
@@ -34,6 +38,7 @@ const METHODS = [
     bestFor: 'Surface-breaking discontinuities on non-porous materials — cracks, porosity open to surface.',
   },
   {
+    id: 'ndt-vt',
     title: 'Visual Testing (VT)',
     abbr: 'VT',
     principle: 'Direct visual examination of the weld surface, often with magnification, lighting, gauges, and borescopes.',
@@ -57,7 +62,7 @@ export default function NDT() {
 
       <div className="grid md:grid-cols-1 lg:grid-cols-2 gap-6">
         {METHODS.map((method) => (
-          <div key={method.title} className="card">
+          <div key={method.id} id={method.id} className="card">
             <div className="flex items-start gap-3 mb-4">
               <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center text-blue-600 shrink-0">
                 <AlertTriangle className="w-5 h-5" />

@@ -2,6 +2,7 @@ import { FlaskConical, Thermometer, Flame } from 'lucide-react'
 
 const METALS = [
   {
+    id: 'metallurgy-carbon-steel',
     title: 'Carbon Steel',
     grades: 'ASTM A36, A516 Gr. 60/70, API 5L Gr. B/X42-X70',
     preheat: 'Typically 50–150°F (10–65°C) depending on thickness and carbon equivalent',
@@ -9,6 +10,7 @@ const METALS = [
     notes: 'Most common fabrication material. Watch carbon equivalent for hardenability.',
   },
   {
+    id: 'metallurgy-low-alloy',
     title: 'Low-Alloy Steel',
     grades: 'ASTM A387 Gr. 5/11/22, A335 P5/P11/P22',
     preheat: 'Typically 150–400°F (65–204°C); higher for thicker sections',
@@ -16,6 +18,7 @@ const METALS = [
     notes: 'Chromium-molybdenum steels for high-temperature service. PWHT is typically mandatory.',
   },
   {
+    id: 'metallurgy-stainless',
     title: 'Stainless Steel',
     grades: 'ASTM A240/A312 304, 304L, 316, 316L, duplex 2205',
     preheat: 'Generally not required; maintain interpass below 300°F (149°C) for austenitic',
@@ -23,6 +26,7 @@ const METALS = [
     notes: 'Control heat input to avoid sensitization and carbide precipitation.',
   },
   {
+    id: 'metallurgy-9-nickel',
     title: '9% Nickel Steel',
     grades: 'ASTM A353, A553, A522 Type I',
     preheat: 'Typically not required; if used, limited to 150°F (65°C) max',
@@ -30,6 +34,7 @@ const METALS = [
     notes: 'Cryogenic service down to -320°F (-196°C). Used for LNG and low-temperature storage.',
   },
   {
+    id: 'metallurgy-aluminum',
     title: 'Aluminum',
     grades: 'ASTM B209 5083, 5086, 6061, 5052',
     preheat: 'Not typically required; max 200°F (93°C) if used',
@@ -63,7 +68,7 @@ export default function Metallurgy() {
           </thead>
           <tbody className="divide-y divide-slate-100">
             {METALS.map((m) => (
-              <tr key={m.title} className="hover:bg-slate-50 transition-colors">
+              <tr key={m.id} id={m.id} className="hover:bg-slate-50 transition-colors">
                 <td className="py-3 text-slate-900 font-medium">{m.title}</td>
                 <td className="py-3 text-slate-600">{m.grades}</td>
                 <td className="py-3 text-slate-600">{m.preheat}</td>
@@ -76,7 +81,7 @@ export default function Metallurgy() {
       </div>
 
       <div className="mt-10 grid md:grid-cols-3 gap-6">
-        <div className="card">
+        <div id="metallurgy-preheat" className="card">
           <div className="flex items-center gap-2 mb-4">
             <Thermometer className="w-5 h-5 text-blue-600" />
             <h3 className="text-lg font-bold text-slate-900">Preheat Guidance</h3>
@@ -86,7 +91,7 @@ export default function Metallurgy() {
             grade, thickness, and carbon equivalent. Always verify against the qualified WPS.
           </p>
         </div>
-        <div className="card">
+        <div id="metallurgy-pwht" className="card">
           <div className="flex items-center gap-2 mb-4">
             <Flame className="w-5 h-5 text-blue-600" />
             <h3 className="text-lg font-bold text-slate-900">PWHT</h3>
@@ -96,7 +101,7 @@ export default function Metallurgy() {
             many Cr-Mo low-alloy steels; optional for carbon steel depending on code.
           </p>
         </div>
-        <div className="card">
+        <div id="metallurgy-carbon-equivalent" className="card">
           <div className="flex items-center gap-2 mb-4">
             <FlaskConical className="w-5 h-5 text-blue-600" />
             <h3 className="text-lg font-bold text-slate-900">Carbon Equivalent</h3>

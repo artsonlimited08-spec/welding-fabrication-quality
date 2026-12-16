@@ -136,7 +136,7 @@ export default function SearchPage() {
           {results.map((item) => (
             <a
               key={item.id}
-              href={item.url}
+              href={`${item.url}#${item.section}`}
               className="card block hover:bg-blue-50 hover:border-blue-200 transition-colors"
             >
               <div className="flex items-start gap-4">

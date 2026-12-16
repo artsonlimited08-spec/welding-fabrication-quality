@@ -2,6 +2,7 @@ import { BookOpen, FileText, ChevronRight } from 'lucide-react'
 
 const CODES = [
   {
+    id: 'asme-section-ix',
     title: 'ASME Section IX',
     summary: 'Welding, Brazing, and Fusing Qualifications — WPS/PQR and welder qualification requirements.',
     items: [
@@ -12,6 +13,7 @@ const CODES = [
     ],
   },
   {
+    id: 'asme-section-viii-div1',
     title: 'ASME Section VIII, Div. 1',
     summary: 'Rules for construction of pressure vessels — design, materials, fabrication, examination, and testing.',
     items: [
@@ -22,6 +24,7 @@ const CODES = [
     ],
   },
   {
+    id: 'asme-b31-1',
     title: 'ASME B31.1',
     summary: 'Power Piping — requirements for power plant piping systems.',
     items: [
@@ -31,6 +34,7 @@ const CODES = [
     ],
   },
   {
+    id: 'asme-b31-3',
     title: 'ASME B31.3',
     summary: 'Process Piping — requirements for chemical, petroleum, and refinery piping.',
     items: [
@@ -40,6 +44,7 @@ const CODES = [
     ],
   },
   {
+    id: 'asme-b31-8',
     title: 'ASME B31.8',
     summary: 'Gas Transmission and Distribution Piping Systems.',
     items: [
@@ -49,6 +54,7 @@ const CODES = [
     ],
   },
   {
+    id: 'aws-d1-1',
     title: 'AWS D1.1',
     summary: 'Structural Welding Code — Steel. Requirements for welding steel structures.',
     items: [
@@ -81,7 +87,7 @@ export default function ASME() {
 
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {CODES.map((code) => (
-          <div key={code.title} className="card">
+          <div key={code.id} id={code.id} className="card">
             <h3 className="text-lg font-bold text-slate-900 mb-2 flex items-center gap-2">
               {code.title}
             </h3>

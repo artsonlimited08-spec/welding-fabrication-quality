@@ -3,18 +3,21 @@ import { GraduationCap, FileText, CheckCircle, Book } from 'lucide-react'
 
 const CERTS = [
   {
+    id: 'cert-cwi',
     title: 'AWS Certified Welding Inspector (CWI)',
     body: 'Part A — Welding processes and fundamentals. Part B — Practical (weld measurement, visual inspection). Part C — Code book navigation (AWS D1.1).',
     focus: 'WPS/PQR review, weld discontinuities, NDT methods, code acceptance criteria.',
     refs: ['AWS D1.1', 'AWS B5.1', 'ASME Section IX', 'ASME Section V'],
   },
   {
+    id: 'cert-api-1104',
     title: 'API 1104 Pipeline Welding Inspector',
     body: 'Welding procedure and welder qualification for pipeline construction. Field welding, tie-ins, and NDT for cross-country pipelines.',
     focus: 'WPS/PQR, welder qualification, radiographic acceptance, hydrostatic testing.',
     refs: ['API 1104', 'ASME B31.8', 'ASME Section IX'],
   },
   {
+    id: 'cert-asme-ix',
     title: 'ASME Section IX Welder/WPS Qualification',
     body: 'Procedure and performance qualification under ASME Boiler and Pressure Vessel Code. P-Numbers, F-Numbers, A-Numbers, and essential variables.',
     focus: 'QW-250 essential variables, welder qualification tests, PQR documentation.',
@@ -161,7 +164,7 @@ export default function CertPrep() {
         </h2>
         <div className="grid md:grid-cols-3 gap-6">
           {CERTS.map((cert) => (
-            <div key={cert.title} className="p-4">
+            <div key={cert.id} id={cert.id} className="p-4">
               <h3 className="font-bold text-slate-900 mb-2">{cert.title}</h3>
               <p className="text-sm text-slate-600 mb-3">{cert.body}</p>
               <p className="text-xs font-medium text-blue-600 mb-2">Focus:</p>

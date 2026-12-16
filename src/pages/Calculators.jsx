@@ -271,10 +271,10 @@ export default function Calculators() {
       </p>
 
       <div className="grid md:grid-cols-2 gap-6">
-        <CarbonEquivalent />
-        <HeatInput />
-        <Preheat />
-        <WeldVolume />
+        <div id="calc-carbon-equivalent"><CarbonEquivalent /></div>
+        <div id="calc-heat-input"><HeatInput /></div>
+        <div id="calc-preheat"><Preheat /></div>
+        <div id="calc-weld-volume"><WeldVolume /></div>
       </div>
     </div>
   )
