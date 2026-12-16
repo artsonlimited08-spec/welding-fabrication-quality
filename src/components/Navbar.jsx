@@ -1,6 +1,6 @@
 import React from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { Shield, BookOpen, Wrench, FlaskConical, GraduationCap, Menu, X } from 'lucide-react'
+import { Shield, BookOpen, Wrench, FlaskConical, GraduationCap, Menu, X, Search } from 'lucide-react'
 
 const NAV_ITEMS = [
   { path: '/', label: 'Home', icon: Shield },
@@ -45,6 +45,17 @@ export default function Navbar() {
                 </Link>
               )
             })}
+            <Link
+              to="/search"
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                location.pathname === '/search'
+                  ? 'bg-blue-50 text-blue-600'
+                  : 'text-slate-600 hover:bg-slate-50 hover:text-blue-600'
+              }`}
+            >
+              <Search className="w-4 h-4" />
+              <span className="hidden sm:inline">Search</span>
+            </Link>
           </div>
           <button
             className="md:hidden flex items-center text-slate-600"
@@ -57,6 +68,18 @@ export default function Navbar() {
       {open && (
         <div className="md:hidden border-t border-slate-200 bg-white">
           <div className="px-4 py-4 space-y-2">
+            <Link
+              to="/search"
+              className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                location.pathname === '/search'
+                  ? 'bg-blue-50 text-blue-600'
+                  : 'text-slate-600 hover:bg-slate-50 hover:text-blue-600'
+              }`}
+              onClick={() => setOpen(false)}
+            >
+              <Search className="w-4 h-4" />
+              Search
+            </Link>
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon
               return (

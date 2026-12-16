@@ -7,6 +7,7 @@ import NDT from './pages/NDT'
 import Metallurgy from './pages/Metallurgy'
 import Calculators from './pages/Calculators'
 import CertPrep from './pages/CertPrep'
+import Search from './pages/Search'
 
 export default function App() {
   return (
@@ -21,6 +22,7 @@ export default function App() {
             <Route path="/metallurgy" element={<Metallurgy />} />
             <Route path="/calculators" element={<Calculators />} />
             <Route path="/certification" element={<CertPrep />} />
+            <Route path="/search" element={<Search />} />
           </Routes>
         </main>
         <Footer />
